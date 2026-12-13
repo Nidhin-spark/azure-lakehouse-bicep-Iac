@@ -1,0 +1,8 @@
+az group create -n rg-data-test -l uksouth
+az deployment group what-if -g rg-data-test --parameters infra/test.bicepparam
+
+
+feture flag
+
+az deployment group what-if -g rg-data-dev --template-file infra/featureFlags.bicep --parameters lakeMode=existing
+az deployment group what-if -g rg-data-dev --template-file infra/featureFlags.bicep --parameters lakeMode=new

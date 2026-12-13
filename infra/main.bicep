@@ -1,5 +1,9 @@
+@allowed(['dev', 'test', 'prod'])
 param env string = 'dev'
 param location string = 'uksouth'
+
+var isProd      = env == 'prod'
+var kvRetention = isProd ? 44 : 7
 
 module lake '../modules/dataLake.bicep' = {
   name: 'lake-deploy'
@@ -18,7 +22,7 @@ module dbw '../modules/databricks.bicep' = {
 
 module kv '../modules/keyVault.bicep' = {
   name: 'kv-deploy'
-  params: { kvName: 'kv-nid-${env}-001', location: location }
+  params: { kvName: 'kv-nid-${env}-001', location: location, retentionDays: kvRetention }
 }
 
 output lakeName string = lake.outputs.lakeName
