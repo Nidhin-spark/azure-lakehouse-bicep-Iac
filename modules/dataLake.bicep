@@ -22,3 +22,4 @@ resource containers 'Microsoft.Storage/storageAccounts/blobServices/containers@2
 
 output lakeId string = lake.id
 output lakeName string = lake.name
+output dfsEndpoint string = lake.properties.primaryEndpoints.dfs
